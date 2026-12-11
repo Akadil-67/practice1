@@ -1,0 +1,10 @@
+<!doctype html>
+<html lang="kk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Spring Security</title><link rel="stylesheet" href="/style.css"><script src="/app.js" defer></script></head>
+<body><main><header><p>Практика 1</p><h1>Spring Boot сервисін Spring Security арқылы қорғау</h1><p id="identity" role="status">Сіз жүйеге кірген жоқсыз</p></header>
+<div class="grid"><section><h2>Кіру</h2><form id="login"><label>Логин<input name="username" autocomplete="username" required></label><label>Құпиясөз<input type="password" name="password" autocomplete="current-password" required></label><button>Кіру</button></form><button id="logout" class="secondary" type="button">Шығу</button></section>
+<section><h2>Тіркелу</h2><form id="register"><label>Жаңа логин<input name="username" autocomplete="username" required></label><label>Құпиясөз<input type="password" name="password" autocomplete="new-password" required></label><button>USER ретінде тіркелу</button></form></section></div>
+<section><h2>Рұқсатты тексеру</h2><div class="actions"><button data-path="/api/notes">Менің жазбаларым</button><button data-path="/api/notes/1">user1 жазбасы</button><button data-path="/api/notes/2">user2 жазбасы</button><button data-path="/api/admin">Әкімші бөлімі</button><button data-path="/actuator/health">Health</button></div></section>
+<section><h2>Жаңа жазба</h2><form id="note">
+<label>Мәтін<input name="text" maxlength="280" required></label><button>Жазба қосу</button>
+</form></section>
+<section><h2>Сервердің нақты жауабы</h2><p id="status" role="status">Сұраныс жіберілген жоқ</p><pre id="response"></pre></section></main></body></html>
