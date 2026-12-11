@@ -94,6 +94,13 @@ class SecurityTest {
             .andExpect(status().isForbidden());
     }
 
+    @Test
+    void summaryCountsOnlyNotesVisibleToCurrentUser() throws Exception {
+        mvc.perform(get("/api/notes/summary")).andExpect(status().isUnauthorized());
+        mvc.perform(get("/api/notes/summary").with(httpBasic("user2", "DemoUser2!")))
+            .andExpect(status().isOk()).andExpect(jsonPath("$.visibleCount").value(1));
+    }
+
     @Test // SR-6
     void invalidRegistrationIsRejected() throws Exception {
         for (String body : new String[]{
