@@ -1,0 +1,37 @@
+name: Spring Boot verification
+on:
+  push:
+    branches: [main, ci-versioning]
+  pull_request:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: maven
+      - name: Build and run security and regression tests
+        run: mvn -B clean verify
+      - name: Calculate SemVer
+        id: semver
+        run: python3 tools/release.py
+      - name: Name release JAR
+        env:
+          VERSION: ${{ steps.semver.outputs.version }}
+        run: |
+          mkdir -p dist
+          cp target/security-site-1.0.jar "dist/security-site-${VERSION}.jar"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: security-site-${{ steps.semver.outputs.version }}
+          path: dist/security-site-${{ steps.semver.outputs.version }}.jar
+          if-no-files-found: error

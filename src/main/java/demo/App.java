@@ -122,6 +122,12 @@ public class App {
             .sorted(Comparator.comparingLong(Note::id)).map(n -> new NoteView(n.id(), n.text())).toList();
     }
 
+    @GetMapping("/api/notes/summary")
+    Map<String, Long> noteSummary(Authentication current) {
+        long count = notes.values().stream().filter(note -> visible(note, current)).count();
+        return Map.of("visibleCount", count);
+    }
+
     @PostMapping("/api/notes")
     @ResponseStatus(HttpStatus.CREATED)
     NoteView createNote(@Valid @RequestBody NoteRequest request, Authentication current) {
